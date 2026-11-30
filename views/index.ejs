@@ -1,8 +1,10 @@
 <%- include('partials/header') %>
 <main id="main-content" class="container section-space">
-  <h1>StudySpot</h1>
-  <p>StudySpot is a directory of places to study on campus. You can look through the spaces, add a place, edit its details or delete a record after confirming.</p>
-  <p><a href="/spaces" class="btn btn-primary">Explore spaces</a></p>
+  <section class="bg-light border p-3 mb-4">
+    <h1>StudySpot</h1>
+    <p>StudySpot is a directory of places to study on campus. You can look through the spaces, add a place, edit its details or delete a record after confirming.</p>
+    <p><a href="/spaces" class="btn btn-primary">Explore spaces</a></p>
+  </section>
   <p>There <%= total === 1 ? 'is' : 'are' %> <strong><%= total %></strong> <%= total === 1 ? 'space' : 'spaces' %> in the directory.</p>
   <section class="mt-4" aria-labelledby="recent-heading">
     <h2 id="recent-heading">Recently added spaces</h2>

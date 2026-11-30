@@ -10,7 +10,7 @@ a:hover { color: #103f3c; }
 h1 { font-size: 2rem; margin-bottom: 1rem; }
 h2 { font-size: 1.4rem; margin-bottom: 1rem; }
 h3 { font-size: 1.2rem; }
-.site-header { background: #f5f5f5; border-bottom: 1px solid #ccc; }
+.site-header { background: #212529; }
 .navbar-brand { font-weight: bold; }
 .nav-link.active { font-weight: bold; }
 .site-footer { background: #f5f5f5; border-top: 1px solid #ccc; margin-top: 2rem; }
