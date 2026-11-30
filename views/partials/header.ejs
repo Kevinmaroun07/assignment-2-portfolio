@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="StudySpot is a directory of places to study on campus.">
+  <meta name="description" content="StudySpot helps you find places to study on campus.">
   <title><%= title %> | StudySpot</title>
   <link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="/Content/app.css">
@@ -19,7 +19,7 @@
     <div class="collapse navbar-collapse" id="main-nav">
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link <%= currentPath === '/' ? 'active' : '' %>" href="/" <%- currentPath === '/' ? 'aria-current="page"' : '' %>>Home</a></li>
-        <li class="nav-item"><a class="nav-link <%= currentPath.startsWith('/spaces') && currentPath !== '/spaces/new' ? 'active' : '' %>" href="/spaces">Explore spaces</a></li>
+        <li class="nav-item"><a class="nav-link <%= currentPath.startsWith('/spaces') && currentPath !== '/spaces/new' ? 'active' : '' %>" href="/spaces">View spaces</a></li>
         <li class="nav-item"><a class="nav-link <%= currentPath === '/spaces/new' ? 'active' : '' %>" href="/spaces/new">Add a space</a></li>
       </ul>
     </div>

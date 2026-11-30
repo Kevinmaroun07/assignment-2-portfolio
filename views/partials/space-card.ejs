@@ -1,5 +1,5 @@
 <article class="space-card h-100">
-  <p class="space-category"><%= space.category %> | <%= space.noiseLevel %></p>
+  <p class="space-category"><%= space.category %> | <%= space.noiseLevel === 'Collaborative' ? 'Group work' : space.noiseLevel %></p>
   <h3><a href="/spaces/<%= space._id %>"><%= space.name %></a></h3>
   <p class="space-location"><%= space.location %></p>
   <p><%= space.description %></p>

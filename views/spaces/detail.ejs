@@ -1,6 +1,6 @@
 <%- include('../partials/header') %>
 <main id="main-content" class="container section-space">
-  <p><a href="/spaces">Back to all spaces</a></p>
+  <p><a href="/spaces">Back to the list</a></p>
   <% if (notice) { %><div class="alert alert-success" role="status"><%= notice %></div><% } %>
   <h1><%= space.name %></h1>
   <p><%= space.category %> | <%= space.location %></p>
@@ -14,11 +14,11 @@
         <h2>About this space</h2>
         <p class="preserve-lines"><%= space.description %></p>
         <% if (space.sampleData) { %><p class="sample-note">This place is made up for testing the course project.</p><% } %>
-        <h2 class="mt-4">What is available?</h2>
+        <h2 class="mt-4">What's here?</h2>
         <ul>
-          <li><%= space.wifi ? 'Wi-Fi available' : 'Wi-Fi not listed' %></li>
-          <li><%= space.outlets ? 'Power outlets available' : 'Power outlets not listed' %></li>
-          <li><%= space.accessible ? 'Step-free access listed' : 'Step-free access not listed' %></li>
+          <li><%= space.wifi ? 'Wi-Fi' : "Wi-Fi isn't listed" %></li>
+          <li><%= space.outlets ? 'Power outlets' : "Power outlets aren't listed" %></li>
+          <li><%= space.accessible ? 'Step-free access' : "Step-free access isn't listed" %></li>
         </ul>
       </section>
     </div>
@@ -27,7 +27,7 @@
         <h2>Space details</h2>
         <dl>
           <dt>Opening hours</dt><dd><%= space.hours %></dd>
-          <dt>Noise level</dt><dd><%= space.noiseLevel %></dd>
+          <dt>Noise level</dt><dd><%= space.noiseLevel === 'Collaborative' ? 'Group work' : space.noiseLevel %></dd>
           <dt>Number of seats</dt><dd><%= space.seats %></dd>
         </dl>
         <% if (space.website) { %><p class="mt-3"><a href="<%= space.website %>" target="_blank" rel="noopener noreferrer">Visit website</a></p><% } %>

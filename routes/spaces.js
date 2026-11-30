@@ -5,8 +5,8 @@ const { Space, CATEGORIES, NOISE_LEVELS } = require('../models/space');
 const { readSpaceInput, validationErrors } = require('../lib/forms');
 const router = express.Router();
 
-// The class book router shows async, try/catch, find() and res.render().
-// This uses that pattern for study spaces, with the other CRUD operations added.
+// The class book router uses async, try/catch, find() and res.render().
+// The add, view, edit and delete routes use that same setup.
 function escapeRegex(text) { return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
 async function loadSpace(id) {
@@ -16,7 +16,7 @@ async function loadSpace(id) {
   return space;
 }
 
-/* READ: get all spaces, or just the ones matching the filters. */
+/* READ: get all spaces, or the ones picked by the filters. */
 router.get('/', async function(req, res, next) {
   try {
     const q = typeof req.query.q === 'string' ? req.query.q.trim().slice(0, 100) : '';
@@ -30,13 +30,13 @@ router.get('/', async function(req, res, next) {
     if (category) filter.category = category;
     if (noiseLevel) filter.noiseLevel = noiseLevel;
     const spaces = await Space.find(filter).sort({ name: 1, _id: 1 }).lean();
-    const notices = { created: 'The space has been added.', updated: 'The changes have been saved.', deleted: 'The space has been deleted.' };
+    const notices = { created: 'Space added.', updated: 'Changes saved.', deleted: 'Space deleted.' };
     const notice = typeof req.query.notice === 'string' ? notices[req.query.notice] || '' : '';
-    res.render('spaces/list', { title: 'Explore study spaces', spaces: spaces, filters: { q: q, category: category, noiseLevel: noiseLevel }, notice: notice });
+    res.render('spaces/list', { title: 'Study spaces', spaces: spaces, filters: { q: q, category: category, noiseLevel: noiseLevel }, notice: notice });
   } catch (error) { next(error); }
 });
 
-/* CREATE: open the add form, then save the submitted space. */
+/* CREATE: open the add form, then save what was filled in. */
 router.get('/new', function(req, res) {
   res.render('spaces/form', { title: 'Add a study space', space: { noiseLevel: 'Quiet' }, errors: {}, editing: false });
 });
@@ -53,17 +53,17 @@ router.post('/', async function(req, res, next) {
   }
 });
 
-/* READ ONE: use the ID in the URL to open one space. */
+/* READ ONE: use the space ID to show its details. */
 router.get('/:id', async function(req, res, next) {
   try {
     const space = await loadSpace(req.params.id);
-    const notices = { created: 'The space has been added.', updated: 'The changes have been saved.' };
+    const notices = { created: 'Space added.', updated: 'Changes saved.' };
     const notice = typeof req.query.notice === 'string' ? notices[req.query.notice] || '' : '';
     res.render('spaces/detail', { title: space.name, space: space, notice: notice });
   } catch (error) { next(error); }
 });
 
-/* UPDATE: fill the edit form with the saved details, then save valid changes. */
+/* UPDATE: show the saved details in the form, then check and save the changes. */
 router.get('/:id/edit', async function(req, res, next) {
   try {
     const space = await loadSpace(req.params.id);
@@ -85,7 +85,7 @@ router.post('/:id/edit', async function(req, res, next) {
   }
 });
 
-/* DELETE: show the confirmation first. The POST request does the deleting. */
+/* DELETE: show the delete question first. The POST request deletes the space. */
 router.get('/:id/delete', async function(req, res, next) {
   try {
     const space = await loadSpace(req.params.id);

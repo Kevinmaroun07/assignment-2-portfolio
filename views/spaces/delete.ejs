@@ -3,7 +3,7 @@
   <p><a href="/spaces/<%= space._id %>">Back to space</a></p>
   <section class="confirmation-panel">
     <h1>Delete this study space?</h1>
-    <p>Deleting <strong><%= space.name %></strong> removes it from the directory. You can't undo this. Choose Cancel to keep it.</p>
+    <p>Deleting <strong><%= space.name %></strong> takes it out of the list. You can't undo this. Choose Cancel to keep it.</p>
     <p class="delete-record"><strong><%= space.name %></strong><span><%= space.location %></span></p>
     <form action="/spaces/<%= space._id %>/delete" method="post">
       <div class="form-actions">

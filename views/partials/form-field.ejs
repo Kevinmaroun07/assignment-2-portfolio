@@ -3,7 +3,7 @@
   <% if (type === 'select') { %>
     <select id="<%= field %>" name="<%= field %>" class="form-select <%= errors[field] ? 'is-invalid' : '' %>" <%= required ? 'required' : '' %> <%- errors[field] ? 'aria-invalid="true" aria-describedby="' + field + '-error"' : '' %>>
       <% if (field === 'category') { %><option value="">Choose a category</option><% } %>
-      <% options.forEach(option => { %><option value="<%= option %>" <%= space[field] === option ? 'selected' : '' %>><%= option %></option><% }) %>
+      <% options.forEach(option => { %><option value="<%= option %>" <%= space[field] === option ? 'selected' : '' %>><%= option === 'Collaborative' ? 'Group work' : option %></option><% }) %>
     </select>
   <% } else if (type === 'textarea') { %>
     <textarea id="<%= field %>" name="<%= field %>" class="form-control <%= errors[field] ? 'is-invalid' : '' %>" rows="5" maxlength="1200" required <%- errors[field] ? 'aria-invalid="true" aria-describedby="' + field + '-error"' : '' %>><%= space[field] || '' %></textarea>

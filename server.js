@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * Module dependencies.
+ * Packages used by the server.
  */
 
 require('./config/db');
@@ -12,20 +12,20 @@ var debug = require('debug')('webproject:server');
 var http = require('http');
 
 /**
- * Get port from environment and store in Express.
+ * Read the port setting and save it in Express.
  */
 
 var port = normalizePort(process.env.PORT || '3000');
 app.set('port', port);
 
 /**
- * Create HTTP server.
+ * Create the web server.
  */
 
 var server = http.createServer(app);
 
 /**
- * Listen on provided port, on all network interfaces.
+ * Set up the server to use the chosen port.
  */
 
 server.on('error', onError);
@@ -38,7 +38,7 @@ async function startServer() {
     console.log('Connected to MongoDB.');
     server.listen(port);
   } catch (error) {
-    console.error('Startup failed. Check MONGODB_URI and your Atlas setup.');
+    console.error("The app couldn't start. Check MONGODB_URI and Atlas.");
     process.exitCode = 1;
   }
 }
@@ -49,7 +49,7 @@ process.on('SIGINT', function() {
 });
 
 /**
- * Normalize a port into a number, string, or false.
+ * Turn the port setting into a number or a pipe name. Return false if the number is below zero.
  */
 
 function normalizePort(val) {
@@ -69,7 +69,7 @@ function normalizePort(val) {
 }
 
 /**
- * Event listener for HTTP server "error" event.
+ * Handle server errors.
  */
 
 function onError(error) {
@@ -81,10 +81,10 @@ function onError(error) {
     ? 'Pipe ' + port
     : 'Port ' + port;
 
-  // handle specific listen errors with friendly messages
+  // show a short message for these server errors
   switch (error.code) {
     case 'EACCES':
-      console.error(bind + ' requires elevated privileges');
+      console.error(bind + ' needs permission to open.');
       process.exit(1);
       break;
     case 'EADDRINUSE':
@@ -97,7 +97,7 @@ function onError(error) {
 }
 
 /**
- * Event listener for HTTP server "listening" event.
+ * Show the port once the server has started.
  */
 
 function onListening() {
