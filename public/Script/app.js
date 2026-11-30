@@ -1,8 +1,4 @@
-// Report when the portfolio finishes loading in the browser.
-(function () {
-  function Start() {
-    console.log('Portfolio loaded');
-  }
-
-  window.addEventListener('load', Start);
-})();
+"use strict";
+// Move focus to the errors so keyboard and screen-reader users can find them.
+const errorSummary = document.querySelector('#error-summary');
+if (errorSummary) errorSummary.focus();

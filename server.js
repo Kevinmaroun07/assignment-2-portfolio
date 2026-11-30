@@ -4,8 +4,11 @@
  * Module dependencies.
  */
 
-var app = require('./app');
-var debug = require('debug')('assignment-2-portfolio:server');
+require('./config/db');
+var app = require('./config/app');
+var connectDatabase = require('./config/mongoose');
+var mongoose = require('mongoose');
+var debug = require('debug')('webproject:server');
 var http = require('http');
 
 /**
@@ -25,9 +28,25 @@ var server = http.createServer(app);
  * Listen on provided port, on all network interfaces.
  */
 
-server.listen(port);
 server.on('error', onError);
 server.on('listening', onListening);
+
+// Wait for Atlas to connect before starting the server.
+async function startServer() {
+  try {
+    await connectDatabase();
+    console.log('Connected to MongoDB.');
+    server.listen(port);
+  } catch (error) {
+    console.error('Startup failed. Check MONGODB_URI and your Atlas setup.');
+    process.exitCode = 1;
+  }
+}
+startServer();
+
+process.on('SIGINT', function() {
+  server.close(async function() { await mongoose.disconnect(); process.exit(0); });
+});
 
 /**
  * Normalize a port into a number, string, or false.
@@ -87,4 +106,5 @@ function onListening() {
     ? 'pipe ' + addr
     : 'port ' + addr.port;
   debug('Listening on ' + bind);
+  console.log('StudySpot is running at http://localhost:' + port);
 }

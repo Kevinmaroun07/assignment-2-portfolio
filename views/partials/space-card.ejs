@@ -1,0 +1,17 @@
+<article class="space-card h-100">
+  <div class="space-card-top category-<%= categories.indexOf(space.category) %>">
+    <span class="space-category"><i class="fa-solid <%= categoryIcon(space.category) %>" aria-hidden="true"></i><%= space.category %></span>
+    <span class="noise-badge"><%= space.noiseLevel %></span>
+  </div>
+  <div class="space-card-body">
+    <h3><a href="/spaces/<%= space._id %>"><%= space.name %></a></h3>
+    <p class="space-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><%= space.location %></p>
+    <p class="space-description"><%= space.description %></p>
+    <div class="amenities">
+      <span><i class="fa-solid fa-chair" aria-hidden="true"></i><%= space.seats %> seats</span>
+      <% if (space.wifi) { %><span><i class="fa-solid fa-wifi" aria-hidden="true"></i>Wi-Fi</span><% } %>
+      <% if (space.outlets) { %><span><i class="fa-solid fa-plug" aria-hidden="true"></i>Outlets</span><% } %>
+    </div>
+    <div class="space-card-bottom"><span><i class="fa-regular fa-clock" aria-hidden="true"></i><%= space.hours %></span><a href="/spaces/<%= space._id %>" class="text-link" aria-label="View <%= space.name %>">View space</a></div>
+  </div>
+</article>

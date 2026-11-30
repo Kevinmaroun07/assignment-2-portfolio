@@ -1,0 +1,17 @@
+<%- include('../partials/header') %>
+<main id="main-content" class="container section-space">
+  <div class="page-intro"><p class="eyebrow">STUDY SPACES</p><h1>Find a study space</h1><p>Look through the list or use the filters to find a place that works for you.</p></div>
+  <% if (notice) { %><div class="alert alert-success" role="status"><i class="fa-regular fa-circle-check me-2" aria-hidden="true"></i><%= notice %></div><% } %>
+  <form action="/spaces" method="get" class="filter-bar" role="search" aria-label="Filter the directory">
+    <div class="row g-3 align-items-end">
+      <div class="col-lg-5"><label for="q" class="form-label">Search spaces</label><input class="form-control" type="search" id="q" name="q" maxlength="100" value="<%= filters.q %>" placeholder="Search by name, location or description"></div>
+      <div class="col-sm-6 col-lg-3"><label for="category" class="form-label">Category</label><select class="form-select" id="category" name="category"><option value="">All categories</option><% categories.forEach(category => { %><option value="<%= category %>" <%= filters.category === category ? 'selected' : '' %>><%= category %></option><% }) %></select></div>
+      <div class="col-sm-6 col-lg-2"><label for="noiseLevel" class="form-label">Noise level</label><select class="form-select" id="noiseLevel" name="noiseLevel"><option value="">Any noise level</option><% noiseLevels.forEach(level => { %><option value="<%= level %>" <%= filters.noiseLevel === level ? 'selected' : '' %>><%= level %></option><% }) %></select></div>
+      <div class="col-lg-2"><button class="btn btn-primary w-100" type="submit">Find spaces</button></div>
+    </div>
+  </form>
+  <div class="results-heading"><p><strong><%= spaces.length %></strong> <%= spaces.length === 1 ? 'space' : 'spaces' %> <%= filters.q || filters.category || filters.noiseLevel ? 'found' : 'to explore' %></p><% if (filters.q || filters.category || filters.noiseLevel) { %><a href="/spaces" class="text-link">Clear filters</a><% } else { %><span>Sorted by name</span><% } %></div>
+  <% if (spaces.length) { %><div class="row g-4"><% spaces.forEach(space => { %><div class="col-md-6 col-xl-4"><%- include('../partials/space-card', { space }) %></div><% }) %></div>
+  <% } else { %><div class="empty-state"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><h2>No spaces found</h2><p>Try another search, clear the filters or add a space.</p><a class="btn btn-outline-primary me-2" href="/spaces">Clear filters</a><a class="btn btn-primary" href="/spaces/new">Add a space</a></div><% } %>
+</main>
+<%- include('../partials/footer') %>

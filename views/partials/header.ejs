@@ -1,11 +1,27 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %> | Kevin Maroun</title>
+  <meta name="description" content="StudySpot helps students find, add and update places to study on campus.">
+  <title><%= title %> | StudySpot</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/bootstrap/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="/@fortawesome/fontawesome-free/css/all.min.css">
   <link rel="stylesheet" href="/Content/app.css">
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<header class="site-header">
+  <nav class="navbar navbar-expand-md container py-3" aria-label="Main navigation">
+    <a class="navbar-brand brand" href="/"><span class="brand-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>studyspot<span class="brand-dot">.</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav" aria-controls="main-nav" aria-expanded="false" aria-label="Open or close the menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="main-nav">
+      <ul class="navbar-nav ms-auto align-items-md-center gap-md-4">
+        <li class="nav-item"><a class="nav-link <%= currentPath === '/' ? 'active' : '' %>" href="/" <%- currentPath === '/' ? 'aria-current="page"' : '' %>>Home</a></li>
+        <li class="nav-item"><a class="nav-link <%= currentPath.startsWith('/spaces') && currentPath !== '/spaces/new' ? 'active' : '' %>" href="/spaces">Explore spaces</a></li>
+        <li class="nav-item"><a class="btn btn-primary nav-add" href="/spaces/new"><i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Add a space</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>

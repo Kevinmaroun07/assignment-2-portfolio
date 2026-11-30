@@ -1,5 +1,41 @@
-<section class="bg-light rounded-3 p-4">
-  <p class="lead">I'm Kevin Maroun, a Technology Management student at Ontario Tech University.</p>
-  <p>Explore the coursework where I practiced building web pages, using Git, and programming in Python.</p>
-  <a class="btn btn-primary" href="/projects">View my projects</a>
-</section>
+<%- include('partials/header') %>
+<main id="main-content">
+  <section class="hero container py-5">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7">
+        <p class="eyebrow"><span class="small-rule"></span>Places to study on campus</p>
+        <h1>Find somewhere<br><span>to study.</span></h1>
+        <p class="hero-copy">Need a quiet spot or somewhere to work with your group? Look through the spaces and find one that works for you.</p>
+        <form action="/spaces" method="get" class="hero-search" role="search">
+          <label class="visually-hidden" for="hero-q">Search study spaces</label>
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="hero-q" name="q" type="search" maxlength="100" placeholder="Enter a space name or location">
+          <button class="btn btn-primary" type="submit">Find a space</button>
+        </form>
+        <p class="hero-note"><i class="fa-solid fa-book-open" aria-hidden="true"></i><strong><%= total %></strong> <%= total === 1 ? 'space' : 'spaces' %> in the directory</p>
+      </div>
+      <div class="col-lg-5">
+        <div class="focus-board" aria-label="Study options">
+          <div class="board-heading"><span>STUDY OPTIONS</span><i class="fa-solid fa-sun" aria-hidden="true"></i></div>
+          <a href="/spaces?noiseLevel=Silent" class="focus-tile tile-library"><i class="fa-solid fa-book-open" aria-hidden="true"></i><div><strong>Study on your own</strong><span>Quiet spaces for reading and assignments.</span></div></a>
+          <a href="/spaces?category=Group%20space" class="focus-tile tile-group"><i class="fa-solid fa-people-group" aria-hidden="true"></i><div><strong>Work with your group</strong><span>Places for group work and shared notes.</span></div></a>
+          <a href="/spaces?category=Caf%C3%A9" class="focus-tile tile-cafe"><i class="fa-solid fa-mug-hot" aria-hidden="true"></i><div><strong>Study at a café</strong><span>Another option between classes.</span></div></a>
+          <div class="board-footer"><i class="fa-regular fa-circle-check" aria-hidden="true"></i>Check the details before choosing a space.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="category-strip" aria-labelledby="category-heading">
+    <div class="container py-4 d-flex flex-wrap align-items-center gap-3">
+      <h2 id="category-heading" class="category-heading mb-0 me-3">What kind of space do you need?</h2>
+      <% categories.forEach(category => { %><a class="category-link" href="/spaces?category=<%= encodeURIComponent(category) %>"><i class="fa-solid <%= categoryIcon(category) %>" aria-hidden="true"></i><%= category %></a><% }) %>
+    </div>
+  </section>
+  <section class="container section-space" aria-labelledby="recent-heading">
+    <div class="section-heading"><div><p class="eyebrow">RECENTLY ADDED</p><h2 id="recent-heading">New spaces</h2></div><a href="/spaces" class="text-link">Explore all spaces</a></div>
+    <% if (spaces.length) { %><div class="row g-4"><% spaces.forEach(space => { %><div class="col-md-6 col-lg-4"><%- include('partials/space-card', { space }) %></div><% }) %></div>
+    <% } else { %><div class="empty-state"><i class="fa-regular fa-map" aria-hidden="true"></i><h3>No spaces added yet</h3><p>Add a study space to start the list.</p><a href="/spaces/new" class="btn btn-primary">Add the first space</a></div><% } %>
+  </section>
+  <section class="container pb-5"><div class="community-banner"><div><p class="eyebrow">ADD TO THE LIST</p><h2>Know somewhere to study?</h2><p>Add the details so other students can find it.</p></div><a href="/spaces/new" class="btn btn-light"><i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Add a study space</a></div></section>
+</main>
+<%- include('partials/footer') %>

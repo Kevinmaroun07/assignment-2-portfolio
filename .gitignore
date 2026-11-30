@@ -1,3 +1,10 @@
 node_modules/
-npm-debug.log*
 .env
+.env.*
+!.env.example
+.git/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+tmp/

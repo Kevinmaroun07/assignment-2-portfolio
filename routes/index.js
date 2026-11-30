@@ -1,21 +1,16 @@
-var express = require('express');
-var router = express.Router();
-
-// Each route renders the shared layout with its own page content.
-router.get('/', function (req, res, next) {
-  res.render('layout', { title: 'Home', pageView: 'index' });
+"use strict";
+const express = require('express');
+const mongoose = require('mongoose');
+const { Space } = require('../models/space');
+const router = express.Router();
+router.get('/health', (req, res) => {
+  const connected = mongoose.connection.readyState === 1;
+  res.status(connected ? 200 : 503).json({ status: connected ? 'ok' : 'unavailable', database: connected ? 'connected' : 'disconnected' });
 });
-
-router.get('/about', function (req, res, next) {
-  res.render('layout', { title: 'About Me', pageView: 'about' });
+router.get('/', async (req, res, next) => {
+  try {
+    const [spaces, total] = await Promise.all([Space.find().sort({ createdAt: -1, _id: -1 }).limit(3).lean(), Space.countDocuments()]);
+    res.render('index', { title: 'Find somewhere to study', spaces, total });
+  } catch (error) { next(error); }
 });
-
-router.get('/projects', function (req, res, next) {
-  res.render('layout', { title: 'Projects', pageView: 'projects' });
-});
-
-router.get('/contact', function (req, res, next) {
-  res.render('layout', { title: 'Contact Me', pageView: 'contact' });
-});
-
 module.exports = router;

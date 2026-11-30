@@ -1,0 +1,14 @@
+<div class="<%= width %>">
+  <label for="<%= field %>" class="form-label"><%= label %><%= required ? ' *' : '' %></label>
+  <% if (type === 'select') { %>
+    <select id="<%= field %>" name="<%= field %>" class="form-select <%= errors[field] ? 'is-invalid' : '' %>" <%= required ? 'required' : '' %> <%- errors[field] ? 'aria-invalid="true" aria-describedby="' + field + '-error"' : '' %>>
+      <% if (field === 'category') { %><option value="">Choose a category</option><% } %>
+      <% options.forEach(option => { %><option value="<%= option %>" <%= space[field] === option ? 'selected' : '' %>><%= option %></option><% }) %>
+    </select>
+  <% } else if (type === 'textarea') { %>
+    <textarea id="<%= field %>" name="<%= field %>" class="form-control <%= errors[field] ? 'is-invalid' : '' %>" rows="5" maxlength="1200" required <%- errors[field] ? 'aria-invalid="true" aria-describedby="' + field + '-error"' : '' %>><%= space[field] || '' %></textarea>
+  <% } else { %>
+    <input type="<%= type %>" id="<%= field %>" name="<%= field %>" class="form-control <%= errors[field] ? 'is-invalid' : '' %>" value="<%= space[field] === undefined ? '' : space[field] %>" <%= required ? 'required' : '' %> <%- type === 'number' ? 'min="1" max="2000" step="1"' : 'maxlength="' + max + '"' %> <%- errors[field] ? 'aria-invalid="true" aria-describedby="' + field + '-error"' : '' %>>
+  <% } %>
+  <% if (errors[field]) { %><div id="<%= field %>-error" class="invalid-feedback"><%= errors[field] %></div><% } %>
+</div>
