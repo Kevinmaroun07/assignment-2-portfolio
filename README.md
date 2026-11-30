@@ -2,6 +2,8 @@
 
 StudySpot is a campus study-space directory built with ExpressJS, EJS, Bootstrap and MongoDB Atlas. Users can view the list, add a place, edit its details and delete it after confirming.
 
+Live site: https://studyspot-kevin-a3.onrender.com/
+
 ## Setup
 
 Use Node.js 24 and npm. Copy `.env.example` to `.env` and enter the private Atlas URI for the StudySpot database. The collection is called spaces. Keep the completed .env out of GitHub; .gitignore excludes it and node_modules.
