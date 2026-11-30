@@ -18,6 +18,4 @@ const schema = new mongoose.Schema({
   website: { type: String, default: '', trim: true, maxlength: 300, validate: { validator: isSafeWebsite, message: 'Use a full http:// or https:// link with no login details in it.' } },
   wifi: { type: Boolean, default: false }, outlets: { type: Boolean, default: false }, accessible: { type: Boolean, default: false }, sampleData: { type: Boolean, default: false }
 }, { timestamps: true, collection: 'spaces' });
-const icons = { Library: 'fa-book-open', 'Quiet room': 'fa-volume-xmark', 'Group space': 'fa-people-group', 'Café': 'fa-mug-hot', Outdoor: 'fa-leaf' };
-function categoryIcon(category) { return icons[category] || 'fa-location-dot'; }
-module.exports = { Space: mongoose.model('Space', schema), CATEGORIES, NOISE_LEVELS, categoryIcon };
+module.exports = { Space: mongoose.model('Space', schema), CATEGORIES, NOISE_LEVELS };

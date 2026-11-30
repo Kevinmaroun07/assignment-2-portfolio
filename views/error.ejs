@@ -1,3 +1,7 @@
 <%- include('partials/header') %>
-<main id="main-content" class="container section-space"><section class="empty-state"><p class="eyebrow">ERROR <%= status %></p><h1><%= title %></h1><p><%= message %></p><a href="/spaces" class="btn btn-primary">Back to the spaces</a><a href="/" class="btn btn-outline-primary ms-2">Go home</a></section></main>
+<main id="main-content" class="container section-space">
+  <h1><%= title %></h1>
+  <p>Error <%= status %>: <%= message %></p>
+  <p><a href="/spaces">Back to the spaces</a> | <a href="/">Home</a></p>
+</main>
 <%- include('partials/footer') %>

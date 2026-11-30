@@ -4,7 +4,7 @@ const express = require('express');
 const path = require('path');
 const cookieParser = require('cookie-parser');
 const logger = require('morgan');
-const { CATEGORIES, NOISE_LEVELS, categoryIcon } = require('../models/space');
+const { CATEGORIES, NOISE_LEVELS } = require('../models/space');
 const indexRouter = require('../routes/index');
 const spacesRouter = require('../routes/spaces');
 const app = express();
@@ -17,7 +17,6 @@ app.use(function(req, res, next) {
   res.locals.currentPath = req.path;
   res.locals.categories = CATEGORIES;
   res.locals.noiseLevels = NOISE_LEVELS;
-  res.locals.categoryIcon = categoryIcon;
   res.locals.year = new Date().getFullYear();
   next();
 });
@@ -26,9 +25,8 @@ app.use(express.json({ limit: '20kb' }));
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, '../public')));
-// Use the Bootstrap and Font Awesome paths shown in the class header.
+// Serve the Bootstrap files used by the shared header.
 app.use('/bootstrap', express.static(path.join(__dirname, '../node_modules/bootstrap')));
-app.use('/@fortawesome/fontawesome-free', express.static(path.join(__dirname, '../node_modules/@fortawesome/fontawesome-free')));
 app.use('/', indexRouter);
 app.use('/spaces', spacesRouter);
 app.use(function(req, res, next) { next(createError(404, 'This page could not be found.')); });

@@ -10,7 +10,7 @@ router.get('/health', (req, res) => {
 router.get('/', async (req, res, next) => {
   try {
     const [spaces, total] = await Promise.all([Space.find().sort({ createdAt: -1, _id: -1 }).limit(3).lean(), Space.countDocuments()]);
-    res.render('index', { title: 'Find somewhere to study', spaces, total });
+    res.render('index', { title: 'Home', spaces, total });
   } catch (error) { next(error); }
 });
 module.exports = router;

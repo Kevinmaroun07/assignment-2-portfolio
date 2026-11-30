@@ -1,12 +1,16 @@
 <%- include('../partials/header') %>
 <main id="main-content" class="container section-space confirmation-container">
-  <a href="/spaces/<%= space._id %>" class="back-link">Back to space</a>
-  <section class="confirmation-panel mt-4">
-    <div class="delete-symbol"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></div>
-    <p class="eyebrow mt-4">CHECK BEFORE DELETING</p><h1>Delete this study space?</h1>
+  <p><a href="/spaces/<%= space._id %>">Back to space</a></p>
+  <section class="confirmation-panel">
+    <h1>Delete this study space?</h1>
     <p>Deleting <strong><%= space.name %></strong> removes it from the directory. You can't undo this. Choose Cancel to keep it.</p>
-    <div class="delete-record"><strong><%= space.name %></strong><span><%= space.location %></span></div>
-    <form action="/spaces/<%= space._id %>/delete" method="post"><div class="form-actions"><button class="btn btn-danger" type="submit">Yes, delete this space</button><a class="btn btn-outline-secondary" href="/spaces/<%= space._id %>">Cancel</a></div></form>
+    <p class="delete-record"><strong><%= space.name %></strong><span><%= space.location %></span></p>
+    <form action="/spaces/<%= space._id %>/delete" method="post">
+      <div class="form-actions">
+        <button class="btn btn-danger" type="submit">Yes, delete this space</button>
+        <a class="btn btn-outline-secondary" href="/spaces/<%= space._id %>">Cancel</a>
+      </div>
+    </form>
   </section>
 </main>
 <%- include('../partials/footer') %>

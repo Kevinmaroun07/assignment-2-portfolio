@@ -1,7 +1,7 @@
 <%- include('../partials/header') %>
 <main id="main-content" class="container section-space form-container">
-  <a class="back-link" href="<%= editing ? '/spaces/' + space._id : '/spaces' %>"><%= editing ? 'Back to space' : 'Back to all spaces' %></a>
-  <div class="page-intro mt-4"><p class="eyebrow"><%= editing ? 'EDIT THE DETAILS' : 'ADD A PLACE' %></p><h1><%= title %></h1><p>Fill in the space details below. You need to complete the fields marked *.</p></div>
+  <a class="d-inline-block mb-3" href="<%= editing ? '/spaces/' + space._id : '/spaces' %>"><%= editing ? 'Back to space' : 'Back to all spaces' %></a>
+  <div class="mb-3"><h1><%= title %></h1><p>Fill in the details below. Fields marked * are required.</p></div>
   <% if (Object.keys(errors).length) { %><div class="alert alert-danger" role="alert" tabindex="-1" id="error-summary"><h2 class="h5">Check the fields below</h2><ul class="mb-0"><% Object.entries(errors).forEach(([field, message]) => { %><li><a href="#<%= field %>"><%= message %></a></li><% }) %></ul></div><% } %>
   <form method="post" action="<%= editing ? '/spaces/' + space._id + '/edit' : '/spaces' %>" class="space-form">
     <h2>Basic details</h2>
@@ -11,7 +11,7 @@
       <%- include('../partials/form-field', { field: 'location', label: 'Location or building and room', type: 'text', width: 'col-12', required: true, max: 160 }) %>
       <%- include('../partials/form-field', { field: 'description', label: 'What is the space like?', type: 'textarea', width: 'col-12', required: true }) %>
     </div>
-    <h2 class="mt-5">Hours and other details</h2>
+    <h2 class="mt-4">Hours and other details</h2>
     <div class="row g-4">
       <%- include('../partials/form-field', { field: 'hours', label: 'Opening hours', type: 'text', width: 'col-md-6', required: true, max: 100 }) %>
       <%- include('../partials/form-field', { field: 'noiseLevel', label: 'Noise level', type: 'select', width: 'col-md-3', required: true, options: noiseLevels }) %>
