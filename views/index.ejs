@@ -2,7 +2,7 @@
 <main id="main-content" class="container section-space">
   <section class="bg-light border p-3 mb-4">
     <h1>StudySpot</h1>
-    <p>StudySpot helps you find places to study on campus. You can look through the list, add a place, edit its details or delete it after confirming.</p>
+    <p>StudySpot helps you find places to study on campus. Anyone can browse the list. Sign in with Google or GitHub to add a place, edit its details or delete it after confirming.</p>
     <p><a href="/spaces" class="btn btn-primary">View spaces</a></p>
   </section>
   <p>There <%= total === 1 ? 'is' : 'are' %> <strong><%= total %></strong> <%= total === 1 ? 'space' : 'spaces' %> in the list.</p>
@@ -17,8 +17,8 @@
     <% } else { %>
       <div class="empty-state">
         <h3>No spaces added yet</h3>
-        <p>Add a study space to start the list.</p>
-        <a href="/spaces/new" class="btn btn-primary">Add a space</a>
+        <p><%= currentUser ? 'Add a study space to start the list.' : 'Sign in to add the first study space.' %></p>
+        <a href="<%= currentUser ? '/spaces/new' : '/login' %>" class="btn btn-primary"><%= currentUser ? 'Add a space' : 'Sign in' %></a>
       </div>
     <% } %>
   </section>

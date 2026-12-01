@@ -20,7 +20,13 @@
       <ul class="navbar-nav ms-auto">
         <li class="nav-item"><a class="nav-link <%= currentPath === '/' ? 'active' : '' %>" href="/" <%- currentPath === '/' ? 'aria-current="page"' : '' %>>Home</a></li>
         <li class="nav-item"><a class="nav-link <%= currentPath.startsWith('/spaces') && currentPath !== '/spaces/new' ? 'active' : '' %>" href="/spaces">View spaces</a></li>
-        <li class="nav-item"><a class="nav-link <%= currentPath === '/spaces/new' ? 'active' : '' %>" href="/spaces/new">Add a space</a></li>
+        <% if (currentUser) { %>
+          <li class="nav-item"><a class="nav-link <%= currentPath === '/spaces/new' ? 'active' : '' %>" href="/spaces/new">Add a space</a></li>
+          <li class="nav-item"><span class="navbar-text mx-lg-3">Signed in as <%= currentUser.name %></span></li>
+          <li class="nav-item"><form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="btn btn-outline-light">Sign out</button></form></li>
+        <% } else { %>
+          <li class="nav-item"><a class="nav-link <%= currentPath === '/login' ? 'active' : '' %>" href="/login">Sign in</a></li>
+        <% } %>
       </ul>
     </div>
   </nav>

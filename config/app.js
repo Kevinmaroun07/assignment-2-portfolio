@@ -7,7 +7,11 @@ const logger = require('morgan');
 const { CATEGORIES, NOISE_LEVELS } = require('../models/space');
 const indexRouter = require('../routes/index');
 const spacesRouter = require('../routes/spaces');
+const authRouter = require('../routes/auth');
+const { setupAuthentication } = require('./auth');
 const app = express();
+app.locals.currentUser = null;
+app.locals.csrfToken = '';
 
 app.set('views', path.join(__dirname, '../views'));
 app.set('view engine', 'ejs');
@@ -27,6 +31,8 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, '../public')));
 // Load the Bootstrap files used by the header.
 app.use('/bootstrap', express.static(path.join(__dirname, '../node_modules/bootstrap')));
+setupAuthentication(app);
+app.use('/', authRouter);
 app.use('/', indexRouter);
 app.use('/spaces', spacesRouter);
 app.use(function(req, res, next) { next(createError(404, "We couldn't find this page.")); });

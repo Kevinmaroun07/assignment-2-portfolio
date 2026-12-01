@@ -4,10 +4,12 @@
   <% if (notice) { %><div class="alert alert-success" role="status"><%= notice %></div><% } %>
   <h1><%= space.name %></h1>
   <p><%= space.category %> | <%= space.location %></p>
-  <p>
+  <% if (currentUser) { %><p>
     <a href="/spaces/<%= space._id %>/edit" class="btn btn-outline-primary">Edit space</a>
     <a href="/spaces/<%= space._id %>/delete" class="btn btn-outline-danger">Delete</a>
-  </p>
+  </p><% } else { %>
+    <p><a href="/login">Sign in</a> to edit or delete this space.</p>
+  <% } %>
   <div class="row g-3">
     <div class="col-lg-8">
       <section class="detail-panel">

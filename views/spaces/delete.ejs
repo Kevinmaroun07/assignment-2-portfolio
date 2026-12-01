@@ -6,6 +6,7 @@
     <p>Deleting <strong><%= space.name %></strong> takes it out of the list. You can't undo this. Choose Cancel to keep it.</p>
     <p class="delete-record"><strong><%= space.name %></strong><span><%= space.location %></span></p>
     <form action="/spaces/<%= space._id %>/delete" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
       <div class="form-actions">
         <button class="btn btn-danger" type="submit">Yes, delete this space</button>
         <a class="btn btn-outline-secondary" href="/spaces/<%= space._id %>">Cancel</a>

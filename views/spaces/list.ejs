@@ -38,8 +38,8 @@
   <% } else { %>
     <div class="empty-state">
       <h2>No spaces found</h2>
-      <p>Try another search or add a space.</p>
-      <a href="/spaces/new" class="btn btn-primary">Add a space</a>
+      <p>Try another search<%= currentUser ? ' or add a space.' : ' or sign in to add a space.' %></p>
+      <a href="<%= currentUser ? '/spaces/new' : '/login' %>" class="btn btn-primary"><%= currentUser ? 'Add a space' : 'Sign in' %></a>
     </div>
   <% } %>
 </main>

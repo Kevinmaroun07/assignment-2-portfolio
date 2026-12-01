@@ -3,6 +3,7 @@ const mongoose = require('mongoose');
 const createError = require('http-errors');
 const { Space, CATEGORIES, NOISE_LEVELS } = require('../models/space');
 const { readSpaceInput, validationErrors } = require('../lib/forms');
+const { requireUser, checkCsrf } = require('../config/auth');
 const router = express.Router();
 
 // The class book router uses async, try/catch, find() and res.render().
@@ -37,10 +38,10 @@ router.get('/', async function(req, res, next) {
 });
 
 /* CREATE: open the add form, then save what was filled in. */
-router.get('/new', function(req, res) {
+router.get('/new', requireUser, function(req, res) {
   res.render('spaces/form', { title: 'Add a study space', space: { noiseLevel: 'Quiet' }, errors: {}, editing: false });
 });
-router.post('/', async function(req, res, next) {
+router.post('/', requireUser, checkCsrf, async function(req, res, next) {
   const values = readSpaceInput(req.body);
   try {
     const space = new Space(values);
@@ -64,13 +65,13 @@ router.get('/:id', async function(req, res, next) {
 });
 
 /* UPDATE: show the saved details in the form, then check and save the changes. */
-router.get('/:id/edit', async function(req, res, next) {
+router.get('/:id/edit', requireUser, async function(req, res, next) {
   try {
     const space = await loadSpace(req.params.id);
     res.render('spaces/form', { title: 'Edit study space', space: space, errors: {}, editing: true });
   } catch (error) { next(error); }
 });
-router.post('/:id/edit', async function(req, res, next) {
+router.post('/:id/edit', requireUser, checkCsrf, async function(req, res, next) {
   const values = readSpaceInput(req.body);
   try {
     const space = await loadSpace(req.params.id);
@@ -86,13 +87,13 @@ router.post('/:id/edit', async function(req, res, next) {
 });
 
 /* DELETE: show the delete question first. The POST request deletes the space. */
-router.get('/:id/delete', async function(req, res, next) {
+router.get('/:id/delete', requireUser, async function(req, res, next) {
   try {
     const space = await loadSpace(req.params.id);
     res.render('spaces/delete', { title: 'Delete study space', space: space });
   } catch (error) { next(error); }
 });
-router.post('/:id/delete', async function(req, res, next) {
+router.post('/:id/delete', requireUser, checkCsrf, async function(req, res, next) {
   try {
     const space = await loadSpace(req.params.id);
     await Space.deleteOne({ _id: space._id });

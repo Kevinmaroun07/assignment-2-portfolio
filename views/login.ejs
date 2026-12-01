@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+<main id="main-content" class="container section-space form-container">
+  <h1>Sign in to StudySpot</h1>
+  <p>Anyone can view study spaces. Sign in with Google or GitHub to add, edit or delete a space.</p>
+  <% if (loginFailed) { %>
+    <div class="alert alert-danger" role="alert">Sign-in did not finish. Please try again.</div>
+  <% } %>
+  <div class="d-flex flex-wrap gap-3 my-4">
+    <% if (authProviders.google) { %>
+      <a class="btn btn-primary" href="/auth/google">Continue with Google</a>
+    <% } else { %>
+      <button class="btn btn-outline-secondary" type="button" disabled>Google sign-in unavailable</button>
+    <% } %>
+    <% if (authProviders.github) { %>
+      <a class="btn btn-dark" href="/auth/github">Continue with GitHub</a>
+    <% } else { %>
+      <button class="btn btn-outline-secondary" type="button" disabled>GitHub sign-in unavailable</button>
+    <% } %>
+  </div>
+  <% if (!authProviders.google || !authProviders.github) { %>
+    <p class="text-muted">Some sign-in options are temporarily unavailable. You can still browse the directory.</p>
+  <% } %>
+  <p><a href="/spaces">Browse study spaces</a></p>
+</main>
+<%- include('partials/footer') %>
