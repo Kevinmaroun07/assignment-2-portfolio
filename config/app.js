@@ -24,7 +24,10 @@ app.use(function(req, res, next) {
   res.locals.year = new Date().getFullYear();
   next();
 });
-if (process.env.NODE_ENV !== 'test') app.use(logger('dev'));
+if (process.env.NODE_ENV !== 'test') {
+  // OAuth callbacks contain one-use authorization codes; keep them out of logs.
+  app.use(logger('dev', { skip: function(req) { return /^\/auth\/(google|github)\/callback$/.test(req.path); } }));
+}
 app.use(express.json({ limit: '20kb' }));
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
 app.use(cookieParser());
